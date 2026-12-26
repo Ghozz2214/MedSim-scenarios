@@ -1,0 +1,179 @@
+{
+  "titre": "Intoxication aux opiacés",
+  "categorie": "Urgences SMUR",
+  "auteur": "Ghazi Hammouda",
+  "description": "Homme de 28 ans retrouvé inconscient dans des toilettes publiques, seringue à proximité.",
+  "objectifs": "Reconnaître la triade coma-myosis-bradypnée, ventiler au BAVU, naloxone titrée, surveiller la re-sédation.",
+  "patient": {
+    "age": "adulte",
+    "poids": 68
+  },
+  "actionsPerso": [],
+  "etats": [
+    {
+      "id": "e1",
+      "nom": "Coma, bradypnée",
+      "params": {
+        "rythme": "brady_sinus",
+        "fc": 54,
+        "spo2": 78,
+        "pas": 98,
+        "pad": 58,
+        "fr": 4,
+        "etco2": 68
+      },
+      "transitions": [
+        {
+          "type": "action",
+          "action": "ventilation",
+          "nombre": 1,
+          "vers": "e2"
+        },
+        {
+          "type": "action",
+          "action": "naloxone",
+          "nombre": 1,
+          "vers": "e3"
+        },
+        {
+          "type": "temps",
+          "apres": 240,
+          "vers": "e4"
+        }
+      ],
+      "dureeTransition": 0,
+      "notes": "Myosis serré, cyanose. Attendu : libération des voies aériennes, ventilation.",
+      "ecg12": {},
+      "sonBoucle": "ronflement",
+      "examens": [
+        {
+          "nom": "Pupilles",
+          "type": "pupilles",
+          "d": 1,
+          "g": 1,
+          "reactives": true
+        },
+        {
+          "nom": "Glycémie capillaire",
+          "type": "texte",
+          "contenu": "Glycémie capillaire : 1,02 g/L"
+        },
+        {
+          "nom": "Score de Glasgow",
+          "type": "texte",
+          "contenu": "Glasgow 5 (Y1 V1 M3)"
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "nom": "Ventilé au BAVU",
+      "params": {
+        "fc": 72,
+        "spo2": 94,
+        "fr": 12,
+        "etco2": 42
+      },
+      "transitions": [
+        {
+          "type": "action",
+          "action": "naloxone",
+          "nombre": 1,
+          "vers": "e3"
+        },
+        {
+          "type": "temps",
+          "apres": 600,
+          "vers": "e4"
+        }
+      ],
+      "dureeTransition": 40,
+      "notes": "",
+      "ecg12": {},
+      "sonBoucle": "aucun"
+    },
+    {
+      "id": "e3",
+      "nom": "Réveil après naloxone",
+      "params": {
+        "rythme": "tachy_sinus",
+        "fc": 118,
+        "spo2": 96,
+        "pas": 142,
+        "pad": 88,
+        "fr": 18,
+        "etco2": 38
+      },
+      "transitions": [
+        {
+          "type": "temps",
+          "apres": 900,
+          "vers": "e5"
+        }
+      ],
+      "dureeTransition": 30,
+      "notes": "Réveil brutal possible (agitation, sevrage). Titrer la naloxone.",
+      "ecg12": {},
+      "parole": "Hé ! Qu’est-ce que vous me faites ?",
+      "sonBoucle": "aucun"
+    },
+    {
+      "id": "e4",
+      "nom": "Arrêt respiratoire",
+      "params": {
+        "fc": 38,
+        "spo2": 62,
+        "fr": 0,
+        "etco2": 0
+      },
+      "transitions": [
+        {
+          "type": "action",
+          "action": "ventilation",
+          "nombre": 1,
+          "vers": "e2"
+        },
+        {
+          "type": "action",
+          "action": "naloxone",
+          "nombre": 1,
+          "vers": "e3"
+        }
+      ],
+      "dureeTransition": 30,
+      "notes": "Pré-arrêt hypoxique : ventiler immédiatement.",
+      "ecg12": {},
+      "sonBoucle": "aucun"
+    },
+    {
+      "id": "e5",
+      "nom": "Re-sédation",
+      "params": {
+        "rythme": "brady_sinus",
+        "fc": 60,
+        "spo2": 86,
+        "fr": 6,
+        "etco2": 58
+      },
+      "transitions": [
+        {
+          "type": "action",
+          "action": "naloxone",
+          "nombre": 1,
+          "vers": "e3"
+        },
+        {
+          "type": "action",
+          "action": "ventilation",
+          "nombre": 1,
+          "vers": "e2"
+        }
+      ],
+      "dureeTransition": 120,
+      "notes": "La naloxone agit moins longtemps que l’opiacé : surveiller au moins 4 à 6 h.",
+      "ecg12": {},
+      "sonBoucle": "ronflement"
+    }
+  ],
+  "id": "web_opiaces"
+}

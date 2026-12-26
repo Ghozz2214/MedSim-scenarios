@@ -1,0 +1,46 @@
+{
+  "nom": "Bibliothèque partagée MedSim",
+  "misAJour": "2026-12-26",
+  "scenarios": [
+    {
+      "titre": "Hypoglycémie sévère — diabétique sous insuline",
+      "categorie": "Urgences SMUR",
+      "public": "Adulte",
+      "auteur": "Ghazi Hammouda",
+      "description": "Homme de 62 ans, diabétique insulinotraité, retrouvé confus et agressif par sa femme.",
+      "fichier": "scenarios/hypoglycemie.json"
+    },
+    {
+      "titre": "OAP cardiogénique hypertensif",
+      "categorie": "Urgences SMUR",
+      "public": "Adulte",
+      "auteur": "Ghazi Hammouda",
+      "description": "Femme de 74 ans, hypertendue, réveillée par une dyspnée brutale, crachats mousseux.",
+      "fichier": "scenarios/oap.json"
+    },
+    {
+      "titre": "Intoxication aux opiacés",
+      "categorie": "Urgences SMUR",
+      "public": "Adulte",
+      "auteur": "Ghazi Hammouda",
+      "description": "Homme de 28 ans retrouvé inconscient dans des toilettes publiques, seringue à proximité.",
+      "fichier": "scenarios/opiaces.json"
+    },
+    {
+      "titre": "Hypothermie accidentelle sévère",
+      "categorie": "Urgences SMUR",
+      "public": "Adulte",
+      "auteur": "Ghazi Hammouda",
+      "description": "Femme de 81 ans retrouvée au sol chez elle après une nuit d’hiver, peau glacée.",
+      "fichier": "scenarios/hypothermie.json"
+    },
+    {
+      "titre": "Embolie pulmonaire massive",
+      "categorie": "ACR adulte",
+      "public": "Adulte",
+      "auteur": "Ghazi Hammouda",
+      "description": "Femme de 45 ans, J10 d’une prothèse de hanche, dyspnée brutale puis malaise.",
+      "fichier": "scenarios/embolie.json"
+    }
+  ]
+}

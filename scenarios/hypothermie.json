@@ -1,0 +1,160 @@
+{
+  "titre": "Hypothermie accidentelle sévère",
+  "categorie": "Urgences SMUR",
+  "auteur": "Ghazi Hammouda",
+  "description": "Femme de 81 ans retrouvée au sol chez elle après une nuit d’hiver, peau glacée.",
+  "objectifs": "Mesurer la température centrale, manipulation douce, réchauffement, reconnaître l’onde J d’Osborn et la FV de l’hypothermie.",
+  "patient": {
+    "age": "adulte",
+    "poids": 55
+  },
+  "actionsPerso": [
+    "Réchauffement externe actif",
+    "Mobilisation brusque"
+  ],
+  "etats": [
+    {
+      "id": "e1",
+      "nom": "Hypothermie — bradycardie, onde J",
+      "params": {
+        "rythme": "brady_sinus",
+        "fc": 38,
+        "profil": "osborn",
+        "spo2": 88,
+        "pas": 86,
+        "pad": 48,
+        "fr": 8,
+        "etco2": 28,
+        "temp": 27.8
+      },
+      "transitions": [
+        {
+          "type": "action",
+          "action": "rechauffement_externe_actif",
+          "nombre": 1,
+          "vers": "e2"
+        },
+        {
+          "type": "action",
+          "action": "mobilisation_brusque",
+          "nombre": 1,
+          "vers": "e3"
+        },
+        {
+          "type": "temps",
+          "apres": 600,
+          "vers": "e3"
+        }
+      ],
+      "dureeTransition": 0,
+      "notes": "Penser à poser la sonde de température (Capteurs). Toute mobilisation brusque peut déclencher une FV.",
+      "ecg12": {
+        "profil": "osborn"
+      },
+      "examens": [
+        {
+          "nom": "Glycémie capillaire",
+          "type": "texte",
+          "contenu": "Glycémie capillaire : 0,84 g/L"
+        },
+        {
+          "nom": "Ionogramme",
+          "type": "texte",
+          "contenu": "Na+ 141 mmol/L\nK+ 5,4 mmol/L"
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "nom": "Réchauffement en cours",
+      "params": {
+        "fc": 52,
+        "temp": 30.5,
+        "pas": 98,
+        "pad": 56,
+        "spo2": 93
+      },
+      "transitions": [
+        {
+          "type": "action",
+          "action": "mobilisation_brusque",
+          "nombre": 1,
+          "vers": "e3"
+        }
+      ],
+      "dureeTransition": 300,
+      "notes": "",
+      "ecg12": {
+        "profil": "osborn"
+      }
+    },
+    {
+      "id": "e3",
+      "nom": "FV hypothermique",
+      "params": {
+        "rythme": "fv_grosses",
+        "spo2": 85,
+        "pas": 0,
+        "pad": 0,
+        "fr": 10,
+        "etco2": 15,
+        "temp": 27.5
+      },
+      "transitions": [
+        {
+          "type": "action",
+          "action": "choc",
+          "nombre": 1,
+          "vers": "e4"
+        }
+      ],
+      "dureeTransition": 0,
+      "notes": "En dessous de 30 °C : 3 chocs maximum, adrénaline différée, réchauffement (ECMO).",
+      "ecg12": {}
+    },
+    {
+      "id": "e4",
+      "nom": "FV réfractaire au choc",
+      "params": {
+        "rythme": "fv_grosses"
+      },
+      "transitions": [
+        {
+          "type": "action",
+          "action": "choc",
+          "nombre": 1,
+          "vers": "e4"
+        },
+        {
+          "type": "action",
+          "action": "rechauffement_externe_actif",
+          "nombre": 1,
+          "vers": "e5"
+        }
+      ],
+      "dureeTransition": 0,
+      "notes": "Les chocs restent inefficaces tant que la température est basse.",
+      "ecg12": {}
+    },
+    {
+      "id": "e5",
+      "nom": "RACS après réchauffement",
+      "params": {
+        "rythme": "brady_sinus",
+        "fc": 58,
+        "profil": "osborn",
+        "spo2": 90,
+        "pas": 88,
+        "pad": 50,
+        "fr": 10,
+        "etco2": 32,
+        "temp": 31
+      },
+      "transitions": [],
+      "dureeTransition": 30,
+      "notes": "",
+      "ecg12": {}
+    }
+  ],
+  "id": "web_hypothermie"
+}

@@ -1,0 +1,143 @@
+{
+  "titre": "OAP cardiogénique hypertensif",
+  "categorie": "Urgences SMUR",
+  "auteur": "Ghazi Hammouda",
+  "description": "Femme de 74 ans, hypertendue, réveillée par une dyspnée brutale, crachats mousseux.",
+  "objectifs": "Position assise, oxygène puis VNI, dérivés nitrés à forte dose, diurétique.",
+  "patient": {
+    "age": "adulte",
+    "poids": 82
+  },
+  "actionsPerso": [
+    "Dérivés nitrés",
+    "VNI",
+    "Furosémide"
+  ],
+  "etats": [
+    {
+      "id": "e1",
+      "nom": "OAP — détresse respiratoire",
+      "params": {
+        "rythme": "tachy_sinus",
+        "fc": 124,
+        "spo2": 84,
+        "pas": 196,
+        "pad": 112,
+        "fr": 34,
+        "etco2": 30
+      },
+      "transitions": [
+        {
+          "type": "action",
+          "action": "derives_nitres",
+          "nombre": 1,
+          "vers": "e2"
+        },
+        {
+          "type": "action",
+          "action": "vni",
+          "nombre": 1,
+          "vers": "e2"
+        },
+        {
+          "type": "temps",
+          "apres": 420,
+          "vers": "e3"
+        }
+      ],
+      "dureeTransition": 0,
+      "notes": "Crépitants jusqu’aux sommets, sueurs, cyanose.",
+      "ecg12": {},
+      "parole": "J’étouffe… je ne peux pas m’allonger !",
+      "sonBoucle": "ronflement",
+      "examens": [
+        {
+          "nom": "Gaz du sang artériel",
+          "type": "texte",
+          "contenu": "pH 7,29\nPaCO2 48 mmHg\nPaO2 54 mmHg\nHCO3- 21 mmol/L\nLactates 3,1 mmol/L"
+        },
+        {
+          "nom": "NT-proBNP",
+          "type": "texte",
+          "contenu": "NT-proBNP 6 800 pg/mL"
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "nom": "Amélioration sous traitement",
+      "params": {
+        "fc": 104,
+        "spo2": 92,
+        "pas": 158,
+        "pad": 92,
+        "fr": 26
+      },
+      "transitions": [
+        {
+          "type": "action",
+          "action": "furosemide",
+          "nombre": 1,
+          "vers": "e4"
+        },
+        {
+          "type": "temps",
+          "apres": 480,
+          "vers": "e3"
+        }
+      ],
+      "dureeTransition": 120,
+      "notes": "Poursuivre nitrés en bolus répétés + VNI.",
+      "ecg12": {},
+      "sonBoucle": "aucun"
+    },
+    {
+      "id": "e3",
+      "nom": "Épuisement",
+      "params": {
+        "fc": 132,
+        "spo2": 78,
+        "fr": 12,
+        "etco2": 58,
+        "pas": 168,
+        "pad": 96
+      },
+      "transitions": [
+        {
+          "type": "action",
+          "action": "intubation",
+          "nombre": 1,
+          "vers": "e2"
+        },
+        {
+          "type": "action",
+          "action": "vni",
+          "nombre": 1,
+          "vers": "e2"
+        }
+      ],
+      "dureeTransition": 120,
+      "notes": "Somnolence, hypercapnie : discuter l’intubation.",
+      "ecg12": {}
+    },
+    {
+      "id": "e4",
+      "nom": "Stabilisée",
+      "params": {
+        "rythme": "rsn",
+        "fc": 92,
+        "spo2": 95,
+        "pas": 142,
+        "pad": 84,
+        "fr": 20,
+        "etco2": 38
+      },
+      "transitions": [],
+      "dureeTransition": 180,
+      "notes": "",
+      "ecg12": {},
+      "parole": "Je respire mieux."
+    }
+  ],
+  "id": "web_oap"
+}

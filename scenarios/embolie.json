@@ -1,0 +1,138 @@
+{
+  "titre": "Embolie pulmonaire massive",
+  "categorie": "ACR adulte",
+  "auteur": "Ghazi Hammouda",
+  "description": "Femme de 45 ans, J10 d’une prothèse de hanche, dyspnée brutale puis malaise.",
+  "objectifs": "Reconnaître le choc obstructif, anticiper l’AESP, discuter la thrombolyse en cours de réanimation.",
+  "patient": {
+    "age": "adulte",
+    "poids": 72
+  },
+  "actionsPerso": [],
+  "etats": [
+    {
+      "id": "e1",
+      "nom": "Choc obstructif",
+      "params": {
+        "rythme": "tachy_sinus",
+        "fc": 132,
+        "spo2": 84,
+        "pas": 78,
+        "pad": 50,
+        "fr": 32,
+        "etco2": 22
+      },
+      "transitions": [
+        {
+          "type": "action",
+          "action": "thrombolyse",
+          "nombre": 1,
+          "vers": "e4"
+        },
+        {
+          "type": "temps",
+          "apres": 300,
+          "vers": "e2"
+        }
+      ],
+      "dureeTransition": 0,
+      "notes": "Turgescence jugulaire, mollet droit gonflé. EtCO2 basse malgré la polypnée.",
+      "ecg12": {},
+      "parole": "J’ai mal en respirant… je vais mourir…",
+      "examens": [
+        {
+          "nom": "Gaz du sang artériel",
+          "type": "texte",
+          "contenu": "pH 7,48\nPaCO2 28 mmHg\nPaO2 52 mmHg\nHCO3- 21 mmol/L\nLactates 4,2 mmol/L"
+        },
+        {
+          "nom": "Troponine",
+          "type": "texte",
+          "contenu": "Troponine T hs 68 ng/L"
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "nom": "ACR — AESP",
+      "params": {
+        "rythme": "aesp",
+        "fc": 110,
+        "spo2": 85,
+        "pas": 0,
+        "pad": 0,
+        "fr": 10,
+        "etco2": 9
+      },
+      "transitions": [
+        {
+          "type": "action",
+          "action": "thrombolyse",
+          "nombre": 1,
+          "vers": "e3"
+        },
+        {
+          "type": "temps",
+          "apres": 600,
+          "vers": "e5"
+        }
+      ],
+      "dureeTransition": 0,
+      "notes": "Cause réversible : thrombose (4T). Thrombolyse et RCP prolongée (60 à 90 min).",
+      "ecg12": {}
+    },
+    {
+      "id": "e3",
+      "nom": "RACS après thrombolyse",
+      "params": {
+        "rythme": "tachy_sinus",
+        "fc": 118,
+        "spo2": 90,
+        "pas": 86,
+        "pad": 52,
+        "fr": 14,
+        "etco2": 30
+      },
+      "transitions": [],
+      "dureeTransition": 60,
+      "notes": "",
+      "ecg12": {}
+    },
+    {
+      "id": "e4",
+      "nom": "Amélioration sous thrombolyse",
+      "params": {
+        "fc": 108,
+        "spo2": 93,
+        "pas": 102,
+        "pad": 62,
+        "etco2": 30
+      },
+      "transitions": [],
+      "dureeTransition": 180,
+      "notes": "",
+      "ecg12": {},
+      "parole": "Ça va un peu mieux."
+    },
+    {
+      "id": "e5",
+      "nom": "Asystolie",
+      "params": {
+        "rythme": "asystolie",
+        "etco2": 5
+      },
+      "transitions": [
+        {
+          "type": "action",
+          "action": "thrombolyse",
+          "nombre": 1,
+          "vers": "e3"
+        }
+      ],
+      "dureeTransition": 0,
+      "notes": "",
+      "ecg12": {}
+    }
+  ],
+  "id": "web_embolie"
+}

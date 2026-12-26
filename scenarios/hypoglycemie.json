@@ -1,0 +1,150 @@
+{
+  "titre": "Hypoglycémie sévère — diabétique sous insuline",
+  "categorie": "Urgences SMUR",
+  "auteur": "Ghazi Hammouda",
+  "description": "Homme de 62 ans, diabétique insulinotraité, retrouvé confus et agressif par sa femme.",
+  "objectifs": "Penser à la glycémie devant tout trouble neurologique, resucrage IV (G30 %), surveillance du rebond.",
+  "patient": {
+    "age": "adulte",
+    "poids": 78
+  },
+  "actionsPerso": [
+    "Glycémie capillaire"
+  ],
+  "etats": [
+    {
+      "id": "e1",
+      "nom": "Confusion, sueurs",
+      "params": {
+        "rythme": "tachy_sinus",
+        "fc": 112,
+        "spo2": 97,
+        "pas": 148,
+        "pad": 86,
+        "fr": 18,
+        "etco2": 36
+      },
+      "transitions": [
+        {
+          "type": "action",
+          "action": "glucose",
+          "nombre": 1,
+          "vers": "e3"
+        },
+        {
+          "type": "temps",
+          "apres": 300,
+          "vers": "e2"
+        }
+      ],
+      "dureeTransition": 0,
+      "notes": "Sueurs profuses, pâleur, désorientation. Attendu : glycémie capillaire.",
+      "ecg12": {},
+      "parole": "Laissez-moi ! Je ne sais pas où je suis…",
+      "examens": [
+        {
+          "nom": "Glycémie capillaire",
+          "type": "texte",
+          "contenu": "Glycémie capillaire : 0,28 g/L (1,6 mmol/L)"
+        },
+        {
+          "nom": "Pupilles",
+          "type": "pupilles",
+          "d": 4,
+          "g": 4,
+          "reactives": true
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "nom": "Coma hypoglycémique",
+      "params": {
+        "fc": 120,
+        "pas": 155,
+        "pad": 90
+      },
+      "transitions": [
+        {
+          "type": "action",
+          "action": "glucose",
+          "nombre": 1,
+          "vers": "e3"
+        }
+      ],
+      "dureeTransition": 60,
+      "notes": "Glasgow 7. Risque de convulsions.",
+      "ecg12": {},
+      "sonBoucle": "ronflement",
+      "examens": [
+        {
+          "nom": "Glycémie capillaire",
+          "type": "texte",
+          "contenu": "Glycémie capillaire : 0,19 g/L (1,1 mmol/L)"
+        },
+        {
+          "nom": "Score de Glasgow",
+          "type": "texte",
+          "contenu": "Glasgow 7 (Y1 V2 M4)"
+        }
+      ]
+    },
+    {
+      "id": "e3",
+      "nom": "Réveil après resucrage",
+      "params": {
+        "rythme": "rsn",
+        "fc": 88,
+        "pas": 132,
+        "pad": 78
+      },
+      "transitions": [
+        {
+          "type": "temps",
+          "apres": 600,
+          "vers": "e4"
+        }
+      ],
+      "dureeTransition": 60,
+      "notes": "Réveil en 1 à 2 min. Penser au relais (G10 %, collation) et au rebond.",
+      "ecg12": {},
+      "parole": "Qu’est-ce qui s’est passé ?",
+      "sonBoucle": "aucun",
+      "examens": [
+        {
+          "nom": "Glycémie capillaire",
+          "type": "texte",
+          "contenu": "Glycémie capillaire : 1,45 g/L"
+        }
+      ]
+    },
+    {
+      "id": "e4",
+      "nom": "Rebond hypoglycémique",
+      "params": {
+        "rythme": "tachy_sinus",
+        "fc": 104
+      },
+      "transitions": [
+        {
+          "type": "action",
+          "action": "glucose",
+          "nombre": 1,
+          "vers": "e3"
+        }
+      ],
+      "dureeTransition": 60,
+      "notes": "Insuline lente : rebond si pas de relais glucidique.",
+      "ecg12": {},
+      "parole": "Je me sens encore bizarre…",
+      "examens": [
+        {
+          "nom": "Glycémie capillaire",
+          "type": "texte",
+          "contenu": "Glycémie capillaire : 0,52 g/L"
+        }
+      ]
+    }
+  ],
+  "id": "web_hypoglycemie"
+}
